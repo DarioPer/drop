@@ -1,12 +1,26 @@
 package com.badlogic.drop;
 
 import com.badlogic.gdx.ApplicationListener;
+import com.badlogic.gdx.audio.Music;
+import com.badlogic.gdx.audio.Sound;
+import com.badlogic.gdx.graphics.Texture;
 
 /** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
 public class Main implements ApplicationListener {
+
+    Texture backgroundTextrure;
+    Texture bucketTextrue;
+    Texture dropTexture;
+    Sound dropSound;
+    Music music;
+
     @Override
     public void create() {
         // Prepare your application here.
+        backgroundTextrure = new Texture("background.png");
+        bucketTextrue = new Texture("bucket.png");
+        dropTexture = new Texture("drop.png");
+
     }
 
     @Override

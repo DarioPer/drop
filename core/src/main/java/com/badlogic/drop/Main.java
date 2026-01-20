@@ -156,7 +156,7 @@ public class Main implements ApplicationListener {
             float dropWidth = dropSprite.getWidth();
             float dropHeight = dropSprite.getHeight();
 
-            dropSprite.translateY(-200f * delta);
+            dropSprite.translateY((-200f - puntuacion*2) * delta);
             dropRectangle.set(dropSprite.getX(),dropSprite.getY(),dropWidth,dropHeight);
 
             if (dropSprite.getY() < -dropHeight){

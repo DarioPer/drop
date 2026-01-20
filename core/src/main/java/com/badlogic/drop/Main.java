@@ -7,6 +7,7 @@ import com.badlogic.gdx.audio.Music;
 import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.Sprite;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.math.MathUtils;
@@ -33,6 +34,9 @@ public class Main implements ApplicationListener {
     Rectangle bucketRectangle;
     Rectangle dropRectangle;
 
+    int puntuacion;
+    BitmapFont font;
+
     @Override
     public void create() {
         // Prepare your application here.
@@ -44,10 +48,10 @@ public class Main implements ApplicationListener {
         music = Gdx.audio.newMusic(Gdx.files.internal("music.mp3"));
 
         spriteBatch = new SpriteBatch();
-        viewport = new FitViewport(8,5);
+        viewport = new FitViewport(800,500);
 
         bucketSprite = new Sprite(bucketTextrue);
-        bucketSprite.setSize(1,1);
+        bucketSprite.setSize(100,100);
 
         touchPos = new Vector2();
 
@@ -59,6 +63,10 @@ public class Main implements ApplicationListener {
         music.setLooping(true);
         music.setVolume(.5f);
         music.play();
+
+        font = new BitmapFont();
+        font.getData().setScale(5);
+        font.setColor(Color.GREEN);
 
     }
 
@@ -78,8 +86,8 @@ public class Main implements ApplicationListener {
         float worldWidth = viewport.getWorldWidth();
         float worldHeight = viewport.getWorldHeight();
 
-        float dropHeight = 1f;
-        float dropWidth = 1f;
+        float dropHeight = 100f;
+        float dropWidth = 100f;
 
         Sprite dropSprite = new Sprite(dropTexture);
         dropSprite.setSize(dropWidth,dropHeight);
@@ -104,11 +112,18 @@ public class Main implements ApplicationListener {
             dropSprite.draw(spriteBatch);
         }
 
+        font.draw(spriteBatch,puntuacion+"",10,worldHeight-10);
+
         spriteBatch.end();
     }
 
     private void input(){
-        float speed = 4f;
+        float baseSpeed = 400f;
+        float speed = baseSpeed;
+        if (puntuacion>0){
+            speed = (float) puntuacion + baseSpeed;
+        }
+
         float delta = Gdx.graphics.getDeltaTime();
         if (Gdx.input.isKeyPressed(Input.Keys.RIGHT) || Gdx.input.isKeyPressed(Input.Keys.D)){
             bucketSprite.translateX(speed * delta);
@@ -141,13 +156,16 @@ public class Main implements ApplicationListener {
             float dropWidth = dropSprite.getWidth();
             float dropHeight = dropSprite.getHeight();
 
-            dropSprite.translateY(-2f * delta);
+            dropSprite.translateY(-200f * delta);
             dropRectangle.set(dropSprite.getX(),dropSprite.getY(),dropWidth,dropHeight);
 
-            if (dropSprite.getY() < -dropHeight) dropSprites.removeIndex(i);
-            else if (bucketRectangle.overlaps(dropRectangle)){
+            if (dropSprite.getY() < -dropHeight){
+                dropSprites.removeIndex(i);
+                puntuacion--;
+            } else if (bucketRectangle.overlaps(dropRectangle)){
                 dropSprites.removeIndex(i);
                 dropSound.play();
+                puntuacion++;
             }
         }
 
